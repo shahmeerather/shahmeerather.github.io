@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shahmeer Ather | ePortfolio</title>
-<meta name="description" content="ePortfolio of Muhammad Shahmeer Ather Khan, software engineer and MEng Applied Data Science student at the University of Victoria.">
+<meta name="description" content="ePortfolio of Muhammad Shahmeer Ather Khan, pre-sales and forward deployed engineer, MEng Applied Data Science student at the University of Victoria.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,10 +146,15 @@
   .field p { font-size: 15.5px; }
 
   .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
-  .project { background: #fff; border-radius: 22px; padding: 38px; border: 1px solid var(--line); display: flex; flex-direction: column; position: relative; overflow: hidden; transition: all .35s ease; }
+  .project { --pad: 38px; background: #fff; border-radius: 22px; padding: var(--pad); border: 1px solid var(--line); display: flex; flex-direction: column; position: relative; overflow: hidden; transition: all .35s ease; }
   .project::before { content: ''; position: absolute; left: 0; top: 0; height: 4px; width: 0; background: var(--orange); transition: width .45s ease; }
   .project:hover { border-color: transparent; box-shadow: var(--shadow); transform: translateY(-5px); }
   .project:hover::before { width: 100%; }
+  .p-banner { margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 28px; aspect-ratio: 16 / 8; overflow: hidden; background: linear-gradient(135deg, #FFF4EF, #FDE0D3); display: grid; place-items: center; color: var(--orange); }
+  .p-banner img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .project:hover .p-banner img { transform: scale(1.05); }
+  .p-banner > i { font-size: 64px; opacity: .85; }
+  .project-full { grid-column: 1 / -1; }
   .p-top { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
   .p-ico { width: 56px; height: 56px; flex-shrink: 0; border-radius: 16px; background: var(--orange-soft); color: var(--orange); display: grid; place-items: center; font-size: 26px; }
   .p-top small { display: block; font-size: 13.5px; color: var(--muted); font-weight: 600; }
@@ -164,23 +169,21 @@
   .filters button { font: 600 14px 'Montserrat', sans-serif; border: 1.5px solid var(--line); background: #fff; color: var(--ink); padding: 10px 24px; border-radius: 50px; cursor: pointer; transition: all .3s; }
   .filters button:hover { border-color: var(--orange); color: var(--orange); }
   .filters button.active { background: var(--orange); border-color: var(--orange); color: #fff; box-shadow: 0 8px 20px rgba(236,102,54,.3); }
-  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .art { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 24px rgba(31,34,53,.06); transition: all .35s ease; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .art { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 24px rgba(31,34,53,.06); transition: all .35s ease; }
   .art:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
   .art.hide { display: none; }
-  .art-wide { grid-column: span 2; }
-  .art-wide .media { aspect-ratio: 16/9; }
-  .gallery { grid-auto-flow: dense; }
-  .media { position: relative; aspect-ratio: 16/11; background: linear-gradient(135deg, #FFF4EF, #FDE3D8); display: grid; place-items: center; overflow: hidden; color: var(--orange); }
-  .media i { font-size: 52px; }
+
+  .media { position: relative; aspect-ratio: 16/9; background: linear-gradient(135deg, #FFF4EF, #FDE3D8); display: grid; place-items: center; overflow: hidden; color: var(--orange); }
+  .media i { font-size: 38px; }
   .media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; cursor: zoom-in; }
   .art:hover .media img { transform: scale(1.06); }
   .media iframe { width: 100%; height: 100%; border: 0; }
-  .media .type { position: absolute; top: 14px; left: 14px; background: #fff; color: var(--orange-dark); font: 700 12px 'Montserrat', sans-serif; padding: 5px 12px; border-radius: 50px; }
-  .art-body { padding: 22px 24px 26px; }
-  .art-body h4 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
-  .art-body p { font-size: 14.5px; margin-bottom: 10px; }
-  .art-body a { font: 700 14px 'Montserrat', sans-serif; color: var(--orange); text-decoration: none; }
+  .media .type { position: absolute; top: 10px; left: 10px; background: #fff; color: var(--orange-dark); font: 700 12px 'Montserrat', sans-serif; padding: 5px 12px; border-radius: 50px; }
+  .art-body { padding: 14px 18px 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .art-body h4 { font-size: 15px; font-weight: 700; margin: 0; }
+  .art-body p { display: none; }
+  .art-body a { white-space: nowrap; font: 700 13.5px 'Montserrat', sans-serif; color: var(--orange); text-decoration: none; }
 
   /* Reflection */
   .statement { max-width: 900px; margin: 0 auto 70px; text-align: center; font-family: 'Montserrat', sans-serif; font-size: clamp(22px, 2.6vw, 32px); font-weight: 600; color: var(--ink); line-height: 1.4; }
@@ -246,7 +249,6 @@
     .t-dot, .t-item:nth-child(even) .t-dot { left: 0; right: auto; }
     .feature { grid-template-columns: 1fr; }
     .gallery { grid-template-columns: 1fr 1fr; }
-    .art-wide { grid-column: 1 / -1; }
     .notes { grid-template-columns: 1fr; }
     .cta-box { grid-template-columns: 1fr; padding: 48px 36px; }
     .cta-actions { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
@@ -265,7 +267,8 @@
     .chip { padding: 9px 12px; font-size: 12px; }
     .chip i { width: 32px; height: 32px; font-size: 15px; }
     .info-grid, .projects, .gallery { grid-template-columns: 1fr; }
-    .project, .feature-right, .feature-left { padding: 32px 26px; }
+    .feature-right, .feature-left { padding: 32px 26px; }
+    .project { --pad: 26px; }
     .feature-left .big { font-size: 58px; }
   }
 </style>
@@ -298,7 +301,7 @@
       <span class="tag" data-aos="fade-down"><i class="bi bi-mortarboard-fill"></i> MEng Applied Data Science, UVic</span>
       <h1 data-aos="fade-up" data-aos-delay="100">Shahmeer Ather</h1>
       <div class="typed-line" data-aos="fade-up" data-aos-delay="200">I'm a <span class="typed"></span></div>
-      <p class="lead" data-aos="fade-up" data-aos-delay="300">I build business systems, AI automation, and full-stack products, and I know how to turn a client's requirements into software that ships.</p>
+      <p class="lead" data-aos="fade-up" data-aos-delay="300">I sit with clients, find the real problem, design the AI solution, win the deal, and then build and deploy it with their team.</p>
       <div class="actions" data-aos="fade-up" data-aos-delay="400">
         <a href="#projects" class="btn btn-solid">View my work <i class="bi bi-arrow-down-short"></i></a>
         <a href="assets/resume.pdf" target="_blank" class="btn btn-outline"><i class="bi bi-download"></i> Resume</a>
@@ -315,7 +318,7 @@
       <div class="blob"></div>
       <img class="portrait" src="assets/portrait.webp" alt="Shahmeer Ather in graduation gown holding his FAST NUCES degree">
       <div class="chip chip-1"><i class="bi bi-trophy-fill"></i><div><b>$3M+</b>contracts won</div></div>
-      <div class="chip chip-2"><i class="bi bi-cpu-fill"></i><div><b>Full-stack &amp; AI</b>engineering</div></div>
+      <div class="chip chip-2"><i class="bi bi-cpu-fill"></i><div><b>Discovery to deployment</b>pre-sales and delivery</div></div>
     </div>
   </div>
   <a href="#about" class="scroll-cue" aria-label="Scroll down"><i class="bi bi-chevron-double-down"></i></a>
@@ -338,16 +341,16 @@
   <div class="wrap">
     <div class="sec-head" data-aos="fade-up">
       <h2>About <span>me</span></h2>
-      <p>Software engineer from Karachi, now studying applied data science in Victoria, BC.</p>
+      <p>Pre-sales and forward deployed engineer from Karachi, now studying applied data science in Victoria, BC.</p>
     </div>
 
     <div class="about">
       <div class="about-intro" data-aos="fade-right">
         <h3>I work where engineering meets the client's table.</h3>
-        <p>I've built e-commerce platforms, ERP integrations, and AI automation for real businesses, and I've designed AI solutions for government and enterprise clients. At VIDIZMO, my proposal and solution work helped secure over $3 million in public-sector contracts.</p>
-        <p>My goal is simple. The solution that wins the contract should also be the one that works in the field. That's why I'm at UVic: to get deeper into the data and machine learning behind the systems I build.</p>
+        <p>I'm most useful in the space between a customer's problem and a working system. I run discovery, map requirements to an architecture, write the technical proposal, support the demo or POC, and then stay hands-on to build and deploy it. At VIDIZMO, that work helped secure over $3 million in government and enterprise AI contracts.</p>
+        <p>I've also shipped the systems myself: e-commerce platforms, ERP integrations, AI automation, and computer vision. My goal is simple. The solution that wins the contract should be the one that works in the field. That's why I'm at UVic, getting deeper into the data and machine learning behind it.</p>
         <div class="skills">
-          <span>Python</span><span>TypeScript</span><span>JavaScript</span><span>C++</span><span>SQL</span><span>FastAPI</span><span>Node.js</span><span>React</span><span>Angular</span><span>MongoDB</span><span>MySQL</span><span>Tailwind CSS</span><span>LangChain</span><span>Local LLMs</span><span>Agent Orchestration</span><span>Computer Vision</span><span>YOLOv8</span><span>Git</span><span>Arduino</span><span>AI Solution Design</span>
+          <span>Discovery &amp; Scoping</span><span>Solution Architecture</span><span>Technical Proposals</span><span>Demos &amp; POCs</span><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>C++</span><span>SQL</span><span>FastAPI</span><span>Node.js</span><span>React</span><span>Angular</span><span>MongoDB</span><span>MySQL</span><span>Tailwind CSS</span><span>LangChain</span><span>Local LLMs</span><span>Agent Orchestration</span><span>Computer Vision</span><span>YOLOv8</span><span>Git</span><span>Arduino</span>
         </div>
       </div>
 
@@ -420,7 +423,7 @@
         <div class="t-card">
           <span class="t-when">Apr to Aug 2025</span>
           <h4>AI Solutions Engineer, VIDIZMO</h4>
-          <p>Designed AI pipelines and solution architectures for government and enterprise clients, and owned RFP responses end to end.</p>
+          <p>Ran discovery calls, designed AI architectures, supported demos and POCs, and owned RFP responses end to end for government and enterprise clients.</p>
         </div>
       </div>
       <div class="t-item" data-aos="fade-left">
@@ -468,6 +471,7 @@
 
     <div class="projects">
       <article class="project" data-aos="fade-up">
+        <div class="p-banner"><img src="assets/performate.jpg" alt="PerforMate labelling people in a computer lab as working or idle"></div>
         <div class="p-top"><div class="p-ico"><i class="bi bi-camera-video"></i></div><div><small>Final year project</small><h3>PerforMate: AI Workplace Safety</h3></div></div>
         <div class="field"><h5>Objective</h5><p>Monitor employee efficiency and safety compliance from camera feeds.</p></div>
         <div class="field"><h5>What I did</h5><p>Fine-tuned YOLO-based pose estimation and detection models, designed the APIs, and built the dashboard in React, FastAPI, and Node.js.</p></div>
@@ -477,6 +481,7 @@
       </article>
 
       <article class="project" data-aos="fade-up" data-aos-delay="100">
+        <div class="p-banner"><img src="assets/openhouse-award.jpg" alt="Receiving the first place certificate at FAST NUCES Open House" style="object-position:center 40%"></div>
         <div class="p-top"><div class="p-ico"><i class="bi bi-motherboard"></i></div><div><small>Undergraduate project</small><h3>Hardware &amp; Web Voting System</h3></div></div>
         <div class="field"><h5>Objective</h5><p>Build a voting system that combines RFID hardware with a live web dashboard.</p></div>
         <div class="field"><h5>What I did</h5><p>Led the build end to end: Arduino and RFID hardware, a custom USB-to-browser interface, and a Node.js and MySQL backend.</p></div>
@@ -486,6 +491,17 @@
       </article>
 
       <article class="project" data-aos="fade-up">
+        <div class="p-banner" style="background:#109797"><img src="assets/flappy-shs.jpg" alt="Flappy SHS title screen with six selectable pixel-art characters" style="object-position:center 6%"></div>
+        <div class="p-top"><div class="p-ico"><i class="bi bi-controller"></i></div><div><small>Team game project</small><h3>Flappy SHS</h3></div></div>
+        <div class="field"><h5>Objective</h5><p>Build our own take on Flappy Bird, with playable characters and power-ups.</p></div>
+        <div class="field"><h5>What I did</h5><p>Co-built the game with Saad and Haris: six pixel-art characters, superspeed, superstrength, and superspin powers, keyboard controls, and a high score tracker.</p></div>
+        <div class="field"><h5>Outcome</h5><p>A complete, playable game we demoed and shared on LinkedIn.</p></div>
+        <div class="field"><h5>Skills gained</h5><p>Game loops and collision logic, sprite design, building on a shared codebase.</p></div>
+        <a href="https://lnkd.in/p/gRgSvp9V" target="_blank" rel="noopener" class="more">See it on LinkedIn <i class="bi bi-arrow-right"></i></a>
+      </article>
+
+      <article class="project" data-aos="fade-up" data-aos-delay="100">
+        <div class="p-banner"><i class="bi bi-hdd-network"></i></div>
         <div class="p-top"><div class="p-ico"><i class="bi bi-hdd-network"></i></div><div><small>Independent project</small><h3>Home AI Lab &amp; Agent Orchestration</h3></div></div>
         <div class="field"><h5>Objective</h5><p>Run a private AI stack at home that handles research, drafting, and day-to-day tasks without my data leaving my network.</p></div>
         <div class="field"><h5>What I did</h5><p>Set up a private NAS for storage and memory, served open-weight LLMs locally, and built an orchestration layer that routes work between specialised agents and tools like Playwright, Google Workspace, Discord, and Obsidian.</p></div>
@@ -494,7 +510,7 @@
         <a href="https://github.com/shahmeerather" target="_blank" rel="noopener" class="more">My GitHub <i class="bi bi-arrow-right"></i></a>
       </article>
 
-      <article class="project" data-aos="fade-up" data-aos-delay="100">
+      <article class="project project-full" data-aos="fade-up">
         <div class="p-top"><div class="p-ico"><i class="bi bi-database"></i></div><div><small>CSC 501, UVic team project</small><h3>ETF Allocation Data Model</h3></div></div>
         <div class="field"><h5>Objective</h5><p>Model and query ETF portfolio allocations through a clean web interface.</p></div>
         <div class="field"><h5>What I did</h5><p>Built the Flask UI, input validation, and exception handling on a SQLite schema, in a team of three.</p></div>
@@ -506,22 +522,16 @@
 </section>
 
 <!-- ================= ARTIFACTS ================= -->
-<section id="artifacts" class="bg-soft">
+<section id="artifacts" class="bg-soft" style="padding:90px 0">
   <div class="wrap">
     <div class="sec-head" data-aos="fade-up">
       <h2>Artifacts</h2>
-      <p>Reports, posts, and code. Each one shows a skill in practice.</p>
+      <p>Photos, reports, posts, and code from my work.</p>
     </div>
 
-    <div class="filters" data-aos="fade-up">
-      <button class="active" data-f="all">All</button>
-      <button data-f="report">Reports</button>
-      <button data-f="post">Posts</button>
-      <button data-f="code">Code</button>
-    </div>
 
     <div class="gallery">
-      <div class="art art-wide" data-type="post" data-aos="fade-up">
+      <div class="art" data-type="post" data-aos="fade-up">
         <div class="media"><span class="type">Post</span><img src="assets/performate.jpg" alt="PerforMate tracking people in a computer lab, labelling each person as working or idle with pose keypoints"></div>
         <div class="art-body"><h4>PerforMate on LinkedIn</h4><p>PerforMate running on live lab footage: pose estimation tracks each person and labels them working or idle in real time.</p><a href="https://lnkd.in/p/gVwmbh4k" target="_blank" rel="noopener">View post</a></div>
       </div>
@@ -529,13 +539,17 @@
         <div class="media"><span class="type">Report</span><i class="bi bi-file-earmark-pdf"></i></div>
         <div class="art-body"><h4>PerforMate project report</h4><p>Full write-up of the computer vision system, from model training to deployment.</p><a href="https://drive.google.com/file/d/1UnZKbH8OJCzapquu2Sf5GRq5hYHDrlZk/view" target="_blank" rel="noopener">Open report</a></div>
       </div>
-      <div class="art" data-type="post" data-aos="fade-up">
-        <div class="media"><span class="type">Post</span><i class="bi bi-trophy"></i></div>
-        <div class="art-body"><h4>Voting system, Open House winner</h4><p>The hardware voting system that took first place at FAST NUCES Open House.</p><a href="https://lnkd.in/p/gx3_uGnk" target="_blank" rel="noopener">View post</a></div>
-      </div>
       <div class="art" data-type="code" data-aos="fade-up" data-aos-delay="100">
         <div class="media"><span class="type">Code</span><i class="bi bi-github"></i></div>
-        <div class="art-body"><h4>GitHub profile</h4><p>Source code for my projects, including PerforMate and the voting system.</p><a href="https://github.com/shahmeerather" target="_blank" rel="noopener">github.com/shahmeerather</a></div>
+        <div class="art-body"><h4>GitHub profile</h4><p>Source code for my projects, including PerforMate and the voting system.</p><a href="https://github.com/shahmeerather" target="_blank" rel="noopener">View</a></div>
+      </div>
+      <div class="art" data-type="post" data-aos="fade-up" data-aos-delay="100">
+        <div class="media"><span class="type">Photo</span><img src="assets/openhouse-award.jpg" alt="Receiving the first place certificate at FAST NUCES Open House"></div>
+        <div class="art-body"><h4>Open House, 1st place</h4><p>Receiving our certificate for the hardware voting system, December 2023.</p><a href="https://lnkd.in/p/gx3_uGnk" target="_blank" rel="noopener">View post</a></div>
+      </div>
+      <div class="art" data-type="post" data-aos="fade-up">
+        <div class="media" style="background:#109797"><span class="type">Post</span><img src="assets/flappy-shs.jpg" alt="Flappy SHS title screen with six selectable pixel-art characters" style="object-position:center 6%"></div>
+        <div class="art-body"><h4>Flappy SHS</h4><p>Our pixel-art game: six characters, three superpowers, one high score to beat.</p><a href="https://lnkd.in/p/gRgSvp9V" target="_blank" rel="noopener">View post</a></div>
       </div>
       <div class="art" data-type="report" data-aos="fade-up" data-aos-delay="200">
         <div class="media"><span class="type">Resume</span><i class="bi bi-file-earmark-person"></i></div>
@@ -581,7 +595,7 @@
     <div class="cta-box" data-aos="zoom-in">
       <div>
         <h2>Let's work together</h2>
-        <p>I'm open to co-op roles and to conversations about AI, data, and solution design. The fastest way to reach me is email.</p>
+        <p>I'm looking for pre-sales, solutions engineering, and forward deployed engineering roles, including co-op terms. The fastest way to reach me is email.</p>
       </div>
       <div class="cta-actions">
         <a href="mailto:shahmeerather@gmail.com" class="btn btn-white"><i class="bi bi-envelope-fill"></i> shahmeerather@gmail.com</a>
@@ -647,7 +661,7 @@
   // Typed role
   if (window.Typed) {
     new Typed('.typed', {
-      strings: ['Software Engineer.', 'AI Solutions Engineer.', 'Full-Stack Developer.', 'Data Science Student.'],
+      strings: ['Forward Deployed Engineer.', 'Pre-Sales Engineer.', 'AI Solutions Architect.', 'Software Engineer.'],
       typeSpeed: 60, backSpeed: 35, backDelay: 1600, loop: true
     });
   }
